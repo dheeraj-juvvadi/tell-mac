@@ -1,0 +1,17 @@
+.DS_Store
+.build/
+.swiftpm/
+dist/
+*.xcuserstate
+*.app/
+*.zip
+*.log
+.env*
+*.jsonl
+*.gguf
+*.safetensors
+*.npz
+*.pkl
+*.trace
+xcuserdata/
+DerivedData/

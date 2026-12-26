@@ -1,0 +1,41 @@
+name: Build TELL for Mac
+
+on:
+  push:
+    branches: [build]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tell-mac-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mac:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+      - name: Run client tests
+        run: swift test -j 2
+      - name: Build and check the application
+        run: |
+          ./Scripts/build.sh
+          unzip -tq dist/TELL-Mac.zip
+          codesign --verify --deep --strict dist/TELL.app
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: TELL-Mac
+          path: dist/TELL-Mac.zip
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
