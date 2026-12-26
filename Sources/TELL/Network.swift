@@ -123,12 +123,12 @@ struct LayerNetwork: View {
     var previous = [CGPoint]()
     var nodes = [(CGPoint, Int, Int, Double)]()
     for (i, layer) in layers.enumerated() {
-      let height = h * NetworkLayout.heightFactors[i]
+      let height = h * CGFloat(NetworkLayout.heightFactors[i])
       let count = NetworkLayout.nodeCounts[i]
       let x = 12 + CGFloat(i) * w / CGFloat(layers.count - 1)
       var column = [CGPoint]()
       for j in 0..<count {
-        let y = 10 + h / 2 - height / 2 + CGFloat(j) * height / CGFloat(count - 1)
+        let y: CGFloat = 10 + (h - height) * 0.5 + CGFloat(j) * height / CGFloat(count - 1)
         let point = CGPoint(x: x, y: y)
         let factor = NetworkLayout.level(frame, layer: layer, group: j, count: count)
         nodes.append((point, layer, i, factor))
